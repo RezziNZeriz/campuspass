@@ -1,0 +1,63 @@
+classDiagram
+    %% Menggunakan Garis Relasi standar UML berdasarkan lampiran format (Association, Dependency)
+    
+    class User {
+        +bigint id
+        +string full_name
+        +string email
+        +string password
+        +string phone
+        +string campus_name
+        +items()
+    }
+    class Category {
+        +bigint id
+        +string name
+        +string icon
+        +items()
+    }
+    class Item {
+        +bigint id
+        +bigint user_id
+        +bigint category_id
+        +string title
+        +text description
+        +decimal price
+        +string image
+        +enum status
+        +category()
+        +user()
+        +isOwnedBy(user_id) bool
+    }
+
+    class AuthController {
+        +showLogin()
+        +login(Request)
+        +showRegister()
+        +register(Request)
+        +logout(Request)
+    }
+    class ItemController {
+        +index(Request)
+        +create()
+        +store(Request)
+        +show(Item)
+        +myItems()
+        +edit(Item)
+        +update(Request, Item)
+        +markAsSold(Item)
+        +destroy(Item)
+    }
+    class ProfileController {
+        +edit(Request)
+        +update(Request)
+    }
+
+    %% Association (Garis Solid -) sesuai tabel 'Association' di Class.png
+    User "1" --> "*" Item : Association
+    Category "1" --> "*" Item : Association
+
+    %% Dependency (Garis Putus dengan panah terbuka ..>) untuk controller interaksi, sesuai 'Dependency' di tabel
+    ItemController ..> Item : Dependency
+    ProfileController ..> User : Dependency
+    AuthController ..> User : Dependency

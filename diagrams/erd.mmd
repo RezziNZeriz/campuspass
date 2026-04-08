@@ -1,0 +1,66 @@
+flowchart TD
+    %% Memodelkan Entity Relationship Diagram (ERD) - Notasi Chen
+    
+    %% Entitas (Kotak)
+    User[User]
+    Category[Category]
+    Item[Item]
+
+    %% Relasi (Belah Ketupat)
+    R1{Memposting}
+    R2{Mengkategorikan}
+
+    %% Kardinalitas dan Asosiasi Entitas ke Relasi
+    User ---|1| R1
+    R1 ---|N| Item
+    
+    Category ---|1| R2
+    R2 ---|N| Item
+
+    %% Atribut User (Pill/Oval shape mewakili Ellipse)
+    U1([id PK])
+    U2([full_name])
+    U3([email])
+    U4([password])
+    U5([phone])
+    U6([campus_name])
+    
+    User --- U1
+    User --- U2
+    User --- U3
+    User --- U4
+    User --- U5
+    User --- U6
+
+    %% Atribut Category
+    C1([id PK])
+    C2([name])
+    C3([icon])
+    
+    Category --- C1
+    Category --- C2
+    Category --- C3
+
+    %% Atribut Item
+    I1([id PK])
+    I2([title])
+    I3([description])
+    I4([price])
+    I5([image])
+    I6([status])
+    
+    Item --- I1
+    Item --- I2
+    Item --- I3
+    Item --- I4
+    Item --- I5
+    Item --- I6
+
+    %% Styling 
+    classDef entity fill:#f9f9f9,stroke:#333,stroke-width:2px
+    classDef relation fill:#ffe0b2,stroke:#f57c00,stroke-width:2px
+    classDef attribute fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    
+    class User,Category,Item entity
+    class R1,R2 relation
+    class U1,U2,U3,U4,U5,U6,C1,C2,C3,I1,I2,I3,I4,I5,I6 attribute

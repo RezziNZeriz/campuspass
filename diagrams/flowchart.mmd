@@ -1,0 +1,54 @@
+flowchart TD
+    %% Terminator (Mulai/Selesai) -> ([ ])
+    %% Input/Output -> [/ /]
+    %% Process -> [ ]
+    %% Decision -> { }
+
+    A(["Mulai Aplikasi"]) --> B{"Sudah Punya\nAkun CampusPass?"}
+    
+    %% Input user
+    B -- Belum --> C["Buka Halaman Registrasi"]
+    C --> D[/"Input: Isi Nama, Email, Password, Telepon, Kampus"/]
+    D --> E["Proses: Simpan Data Akun (Database)"]
+    E --> F["Buka Halaman Login"]
+    
+    B -- Sudah --> F
+    F --> G[/"Input: Email & Password"/]
+    G --> H{"Kredensial\nValid?"}
+    H -- Tidak --> F
+    H -- Ya --> I["Proses: Menampilkan Dashboard / Katalog"]
+    
+    I --> J{"Pilih Aktivitas"}
+    
+    %% Alur Membeli
+    J -- Beli Barang --> K[/"Input: Filter Kategori & Pencarian"/]
+    K --> L[/"Output: Tampil Daftar Barang"/]
+    L --> M["Klik Card Barang"]
+    M --> M2[/"Output: Tampil Detail Barang"/]
+    M2 --> N["Klik Hubungi Penjual"]
+    N --> N2[/"Output: Redirect WhatsApp Penjual"/]
+    
+    %% Alur Menjual (Input)
+    J -- Jual Barang --> O["Buka Form Tambah Barang"]
+    O --> P[/"Input: Judul, Harga, Deskripsi, Kategori, Foto"/]
+    P --> Q{"Validasi Data\nSesuai?"}
+    Q -- Gagal --> O
+    Q -- Berhasil --> R["Proses: Menyimpan ke Database"]
+    R --> S[/"Output: Item Baru Ditayangkan (Notifikasi)"/]
+    
+    %% Alur Kelola
+    J -- Kelola Barang --> T["Buka Halaman 'My Items'"]
+    T --> U{"Pilih Aksi Item"}
+    
+    U -- Edit --> V[/"Input: Isi Form Update Data"/]
+    V --> V2["Proses: Update Data (Database)"]
+    
+    U -- Hapus --> W["Proses: Delete Data Item (Database)"]
+    
+    U -- Terjual --> X["Proses: Update Status Item -> Terjual"]
+    
+    N2 --> Z(["Selesai"])
+    S --> Z
+    V2 --> Z
+    W --> Z
+    X --> Z

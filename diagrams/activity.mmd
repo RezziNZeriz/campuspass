@@ -1,0 +1,50 @@
+stateDiagram-v2
+    %% Menggunakan Terminator dan Decision yang tepat (Initial / Final Node)
+    
+    [*] --> Guest
+    state "Membuka Aplikasi" as Guest
+    
+    state PunyaAkun <<choice>>
+    Guest --> PunyaAkun : Memiliki Akun?
+    
+    PunyaAkun --> Registrasi : "Belum Punya"
+    PunyaAkun --> Login : "Sudah Punya"
+    
+    Registrasi --> Login : "Pendaftaran Berhasil"
+    
+    state Verif <<choice>>
+    Login --> Verif : "Verifikasi Kredensial"
+    Verif --> Login : "Gagal"
+    Verif --> Dashboard : "Sukses"
+    
+    state Aktivitas <<choice>>
+    Dashboard --> Aktivitas : "Pilih Aktivitas"
+    
+    Aktivitas --> CariBarang : "Beli Barang"
+    Aktivitas --> JualBarang : "Jual Barang"
+    Aktivitas --> KelolaBarang : "Akses My Items"
+    
+    %% Alur Beli
+    CariBarang --> DetailBarang
+    DetailBarang --> HubungiPenjual
+    HubungiPenjual --> [*]
+    
+    %% Alur Jual
+    JualBarang --> IsiData
+    IsiData --> SimpanData
+    SimpanData --> [*]
+    
+    %% Alur Kelola
+    state AksiKelola <<choice>>
+    KelolaBarang --> AksiKelola : "Aksi Pada Barang"
+    
+    AksiKelola --> EditBarang : "Pilih Edit"
+    EditBarang --> SimpanPerubahan
+    SimpanPerubahan --> [*]
+    
+    AksiKelola --> HapusBarang : "Pilih Hapus"
+    HapusBarang --> KonfirmasiHapus
+    KonfirmasiHapus --> [*]
+    
+    AksiKelola --> TandaiTerjual : "Pilih Sold"
+    TandaiTerjual --> [*]
